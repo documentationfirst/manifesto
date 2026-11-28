@@ -18,6 +18,14 @@
 
 ---
 
+## DDD above SDD, xd-contract and knowledge rights
+
+Read SDD artifacts in place; keep project memory in DDD; exchange a portable application contract. These are complementary responsibilities with separate owners.
+
+- [DDD above SDD — plugin workflow](https://documentationfirst.ai/sdd.html)
+- [xd-contract — import, read, export](https://documentationfirst.ai/xd-contract.html)
+- [A Call for a New Kind of License — generic code, REA and patents](https://documentationfirst.ai/knowledge-rights.html)
+
 ## Table of Contents
 
 - [Roots & Prior Art](#roots--prior-art)
@@ -81,7 +89,7 @@ We extend their work for a world where **AI agents are first-class contributors*
 
 ## What is DDD?
 
-**Documentation-Driven Development** is a software engineering approach where **Markdown documentation files are the single source of truth** that drives the entire development lifecycle — for both humans and AI agents.
+**Documentation-Driven Development** is a software engineering approach where **versioned documentation records intent and references authoritative specifications and contracts** that drives the entire development lifecycle — for both humans and AI agents.
 
 In DDD, documentation is not written *after* the code. It is written *before*, *during*, and *instead of* many conversations — because it persists, it versions, and it can be read by anyone in the loop: developers, product owners, architects, and AI agents.
 
@@ -104,7 +112,7 @@ The traditional answer was "write better comments" or "maintain a wiki". But wik
 
 ## The Core Principle
 
-> *If it's not in a `.md` file, it doesn't exist.*
+> *Document the intent. Reference the contract for what must be verifiable.*
 
 Every decision, every convention, every migration step, every architectural rule — lives in a versioned Markdown file, committed alongside the code.
 
@@ -329,7 +337,7 @@ skills/
 
 ## The Reconstruction Guarantee
 
-> *The project must be fully reconstructible from its `.md` files alone.*
+> *Reconstruction uses the documented intent, referenced contracts and acceptance tests.*
 
 If a new developer joins, or a new AI agent session starts, or the entire codebase is lost — the `.md` files must contain enough information to:
 
@@ -497,31 +505,11 @@ Unlike code, it does not become legacy. It becomes richer.
 
 ## A Call for a New Kind of License
 
-Current open-source licenses (MIT, Apache, GPL, CC BY) were designed for **artifacts** — files that exist at a point in time.
+A reconstructible technical specification such as xd-contract deserves recognition as **generic code**: engineering knowledge independent of one implementation language. We call for examination of the protection of the technical inventions it expresses, while keeping provenance and attribution visible through generated implementations.
 
-DDD documentation is not an artifact. It is a **living, compounding context** — something closer to a methodology, a knowledge base, and a collaborative memory than a static file.
+[Reverse Engineer Anything](https://github.com/morluto/rea) illustrates AI-assisted investigation of application behavior and binaries. Our inference is that this increases the importance of explicit reuse conditions. It does not automatically remove existing rights or make every reconstruction lawful.
 
-We propose the concept of a **Living Knowledge License** — a license that recognizes:
-
-| Traditional license assumption | Living Knowledge License assumption |
-|---|---|
-| The value is in the artifact | The value is in the accumulated context |
-| A copy is equivalent to the original | A fork diverges and must be maintained separately |
-| Authorship is a moment in time | Authorship is a continuous, multi-agent contribution |
-| The license governs distribution | The license governs contribution, attribution, and evolution |
-
-This is not a formal legal license — yet. It is a call for the open-source community to recognize that **AI-assisted, documentation-driven projects represent a new category of intellectual property** that existing licenses were not designed to protect or govern.
-
-**The questions we need to answer:**
-
-- Who owns the Knowledge Capital when an AI agent contributes to it?
-- How should attribution work when a `.md` file is co-authored by a developer, a PO, and an AI?
-- What are the obligations of a fork that builds on accumulated DDD context?
-- How do we license a methodology, not just its output?
-
-Until the community answers these questions, DDD projects are published under **CC BY 4.0** — with the explicit acknowledgment that this license is a placeholder, not a solution.
-
-> *The code belongs to the license. The context belongs to the team. We need a license that understands the difference.*
+The Living Knowledge License remains a proposal. Current patentability criteria still apply; a contract file does not create a patent. Existing CC BY 4.0 and MIT licenses are unchanged. [Read the full proposal, legal distinctions and primary sources](https://documentationfirst.ai/knowledge-rights.html).
 
 ---
 
@@ -693,68 +681,17 @@ Memory tools may add marginal value in **highly personal, conversational, multi-
 
 ## DDD & Spec-Driven Development (SDD)
 
-A powerful approach has emerged in AI-native engineering: **Spec-Driven Development (SDD)** — where the specification becomes the source artifact, and code becomes a *projection* the agent generates from it. Instead of editing code first, you edit the spec, then let the agent "compile" it into implementation.
+DDD reads specifications, plans and tasks at their native locations. The SDD tool retains ownership; DDD adds IDE navigation, project context and execution reports. Each concept has one owner.
 
-The reference tooling:
+The plugins support spec-kit detection and a generic Markdown folder for other tools. Select the current spec and optional tasks file explicitly. Checkboxes update their original Markdown line without reformatting. The pointer README references the current spec; reports link back to it.
 
-| Tool | Form | What it produces |
-|---|---|---|
-| **spec-kit** (GitHub) | CLI + agent slash-commands (`/specify`, `/plan`, `/tasks`, `/implement`) | `.md` specs in `specs/` |
-| **Kiro** (AWS) | CLI + agent | `requirements.md` → `design.md` → `tasks.md` in `.kiro/specs/` |
-| **Tessl** | CLI + spec registry | `.spec.md` files as the primary source |
+[Follow the plugin workflow](https://documentationfirst.ai/sdd.html). DDD never invokes the SDD tool's commands and does not assume other tools lack memory or governance.
 
-### The key realization: they all produce Markdown
+## xd-contract
 
-spec-kit, Kiro, and Tessl are excellent **spec-generation engines**. And what they generate is exactly the raw material of DDD: structured `.md` files describing intent, requirements, and technical plans.
+The application contract lives at `api/x-md-openapi.yaml`. Import, open and export it from the plugin panel. Structural validation does not execute CEL or prove application conformance. The agent authors/extracts the contract, and tests establish behavior.
 
-> *SDD is the spec-generation engine. DDD is the system that hosts, versions, and compounds those specs across the entire project lifecycle.*
-
-This makes them **complementary, not competing** — and better still, **ingestible**. The output of spec-kit or Kiro drops straight into your `.ai_context/`:
-
-```
-spec-kit / Kiro / Tessl
-   ↓  generate specs
-requirements.md  →  tasks/specification/   (PO layer)
-design.md        →  tasks/technical/        (dev layer)
-tasks.md         →  steps/                   (roadmap)
-```
-
-### Where SDD stops, DDD continues
-
-SDD is **feature-scoped and ephemeral**: one spec generates code, then the spec is regenerated or discarded. DDD is **project-scoped and permanent**: the documentation is durable infrastructure — the memory, the contract, and the Knowledge Capital of the whole team.
-
-| Dimension | SDD (spec-kit / Kiro / Tessl) | DDD |
-|---|---|---|
-| Scope | Per feature | Whole project lifecycle |
-| Spec lifespan | Ephemeral — regenerate & discard | Permanent infrastructure |
-| Role | **Produces** `.md` specs | **Hosts & versions** those `.md` specs |
-| Permanent project identity | ❌ | ✅ `CONTEXT.md` |
-| Agent behavioral contract | ❌ | ✅ `CONTRACT.md` (strict / standard / permissive) |
-| Reusable agent knowledge | ❌ | ✅ `skills/permanent-*` |
-| Execution memory | ❌ | ✅ `tasks/done/` + `dev-context.json` (`lastSession`) |
-| Knowledge Capital | ❌ | ✅ compounding intellectual asset |
-| Works with closed agents (Copilot) | ⚠️ Partial | ✅ Yes |
-
-### The takeaway
-
-You don't have to choose. Use SDD tooling to **turn intent into specs faster** — then let DDD **keep those specs alive** as versioned, auditable, permanent context.
-
-> *SDD asks: "how do I turn intent into a spec?"*
-> *DDD answers: "and where that spec lives, versions, and compounds — for the whole project, forever."*
-
-### Beyond code specs: design as portable context
-
-The same principle now reaches **design**. A new convention — `DESIGN.md` / `design.md` — captures a project's **visual identity** (colours, typography, spacing, tone) as a portable, agent-readable Markdown spec. Instead of living in a design tool an agent can't read, the identity becomes versioned context — exactly what DDD stores under `skills/permanent-*`.
-
-| Design context resource | What it is |
-|---|---|
-| [google-labs-code/design.md](https://github.com/google-labs-code/design.md) | A format specification for describing a visual identity to coding agents |
-| [Atlassian's DESIGN.md — in practice](https://www.atlassian.com/blog/atlassian-engineering) | Field report: "what we learned testing portable design context in practice" |
-| [designmd.co](https://www.designmd.co/) | The home of the `DESIGN.md` convention |
-
-> *Whether it's a feature spec, a technical plan, or a design identity — if it's in a `.md`, DDD keeps it alive.*
-
-**Learn more:** [Martin Fowler — Spec-Driven Development tools](https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html) · [Microsoft — Spec-Driven Development: AI-native engineering](https://developer.microsoft.com/blog/spec-driven-development-ai-native-engineering)
+[Guide](https://documentationfirst.ai/xd-contract.html) · [Grammar](contracts/xd-contract-1.0.md) · [Example](contracts/x-md-openapi.yaml)
 
 ---
 
